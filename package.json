@@ -1,0 +1,4 @@
+{"name":"stride-wars","version":"1.0.0","private":true,"engines":{"node":"22.x"},
+"scripts":{"start":"node dev.js","test":"node --test test/core.test.js"},
+"dependencies":{"pg":"^8.13.0","polygon-clipping":"0.15.7"},
+"devDependencies":{"@electric-sql/pglite":"^0.2.17"}}
