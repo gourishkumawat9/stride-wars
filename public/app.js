@@ -15,6 +15,10 @@ async function api(method, what, body, query = {}) {
 
 /* ---------- map ---------- */
 const last = store.get('view'), blank = { version: 8, sources: {}, layers: [{ id: 'bg', type: 'background', paint: { 'background-color': '#dfe0dc' } }] };
+function noMap() {
+  $('home').replaceChildren(el('h2', '', 'The map cannot open here'), el('p', '', 'This browser has graphics (WebGL) turned off. Open Stride Wars in an up-to-date Chrome or Safari on your phone.')); $('find').hidden = $('mine').hidden = true;
+}
+if (!document.createElement('canvas').getContext('webgl2') && !document.createElement('canvas').getContext('webgl')) { noMap(); throw new Error('WebGL is not available'); }
 const map = new maplibregl.Map({ container: 'map', style: blank, center: last?.c || [79.5, 22.8], zoom: last?.z || 3.9, maxBounds: [[60, 2], [105, 40]], attributionControl: { compact: true }, dragRotate: false, pitchWithRotate: false });
 map.touchZoomRotate.disableRotation();
 fetch('https://tiles.openfreemap.org/styles/liberty').then(r => { if (!r.ok) throw 0; return r.json(); }).then(s => map.setStyle(s, { diff: false })).catch(() => toast('Map streets could not load. Check your connection.'));

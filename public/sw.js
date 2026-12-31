@@ -1,5 +1,5 @@
 // Keeps the app opening without signal. Network first; game data is never cached.
-const NAME = 'stride-wars-2';
+const NAME = 'stride-wars-3';
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(NAME).then(c => c.addAll(['/play', '/app.js', '/core.js', '/icon.svg']))); });
 self.addEventListener('activate', e => e.waitUntil(clients.claim()));
 self.addEventListener('fetch', e => {
