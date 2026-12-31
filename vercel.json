@@ -1,1 +1,8 @@
-{"cleanUrls":true,"framework":null,"buildCommand":null,"outputDirectory":"public","functions":{"api/game.js":{"includeFiles":"public/core.js"}},"regions":["sin1"]}
+{
+  "cleanUrls": true,
+  "framework": null,
+  "buildCommand": null,
+  "outputDirectory": "public",
+  "functions": { "api/game.js": { "includeFiles": "public/core.js" } },
+  "regions": ["sin1"]
+}

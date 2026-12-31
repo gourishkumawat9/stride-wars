@@ -24,8 +24,8 @@ All in `public/core.js`, used by both the phone and the server:
 - Routes are never stored on the server, only land and run totals.
 
 ## Files
-- `public/index.html`, `site.css`, `site.js` home page
-- `public/play.html`, `app.js` the game
+- `public/index.html`, `home.js`, `css/home.css` home page
+- `public/play.html`, `game/`, `css/play.css` the game
 - `api/game.js` server
 - `lib/db.js` database
 - `test/` run with `npm test`
